@@ -1,8 +1,19 @@
 import os
 
 
+class ConfigError(RuntimeError):
+    pass
+
+
 def _str_to_bool(value: str | None) -> bool:
     return value is not None and value.strip().lower() in ("true", "1")
+
+
+def _required(name: str) -> str:
+    value = os.getenv(name)
+    if not value:
+        raise ConfigError(f"{name} must be set")
+    return value
 
 
 class Config:
@@ -14,7 +25,6 @@ class Config:
     GIT_COMMIT = os.getenv("GIT_COMMIT", "unknown")
 
     # Defaults testing/prod overide some
-    STRICT = False  # True: refuse to start with dev SECRET KEY
     ENABLE_DOCS = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = False
@@ -26,6 +36,16 @@ class TestingConfig(Config):
 
 
 class ProdConfig(Config):
-    STRICT = True
     ENABLE_DOCS = _str_to_bool(os.getenv("ENABLE_DOCS", "false"))
     SESSION_COOKIE_SECURE = True
+
+    @property
+    def SECRET_KEY(self):
+        key = _required("SECRET_KEY")
+        if key.startswith("please_change_me"):
+            raise ConfigError("SECRET_KEY must not be the dev placeholder")
+        return key
+
+    @property
+    def SQLALCHEMY_DATABASE_URI(self):
+        return _required("DATABASE_URL")

@@ -18,7 +18,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-install-project --no-dev --group deploy --no-cache
 
 COPY bkyz ./bkyz
-COPY config.py gunicorn_config.py ./
+COPY gunicorn_config.py ./
 COPY migrations ./migrations
 COPY assets ./assets
 
@@ -26,6 +26,7 @@ RUN uv sync --frozen --no-dev --group deploy --no-cache
 
 USER bkyz-api
 ENV FLASK_APP=bkyz
+ENV APP_CONFIG=bkyz.config.ProdConfig
 ENV PATH="/app/.venv/bin:$PATH" 
 
 ARG GIT_COMMIT

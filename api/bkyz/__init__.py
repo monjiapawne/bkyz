@@ -4,9 +4,11 @@ from pathlib import Path
 
 from flask import Flask
 from spectree.metadata import FunctionDecorator
+from werkzeug.utils import import_string
 
 from bkyz import auth  # noqa: F401 (register the flask-login callback)
 from bkyz.api import api
+from bkyz.config import ConfigError
 from bkyz.errors import register_error_handlers
 from bkyz.extensions import db, login_manager, migrate, spec
 
@@ -23,10 +25,13 @@ logger = logging.getLogger(__name__)
 
 def create_app(config_object=None):
     app = Flask(__name__)
-    app.config.from_object(config_object or os.environ.get("APP_CONFIG", "config.Config"))
-    key = app.config["SECRET_KEY"]
-    if app.config["STRICT"] and (not key or key.startswith("please_change_me")):
-        raise RuntimeError("SECRET_KEY must be set in production")
+    # Load config
+    config_cls = import_string(config_object or os.environ.get("APP_CONFIG", "bkyz.config.Config"))
+    try:
+        app.config.from_object(config_cls())
+    except ConfigError as e:
+        logger.critical(f"config error '{e}'")
+        raise SystemExit(1) from None
 
     db.init_app(app)
     migrate.init_app(app, db)

@@ -12,7 +12,7 @@ class APIClient(FlaskClient):
 
 @pytest.fixture
 def client():
-    app = create_app("config.TestingConfig")
+    app = create_app("bkyz.config.TestingConfig")
     app.test_client_class = APIClient
     with app.app_context():
         db.create_all()
