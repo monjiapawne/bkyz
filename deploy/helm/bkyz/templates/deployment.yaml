@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bkyz
+spec:
+  selector:
+    matchLabels:
+      app: bkyz
+  template:
+    metadata:
+      labels:
+        app: bkyz
+    spec:
+      containers:
+        - name: api
+          image: {{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: {{ .Release.Name }}-secrets
+          env:
+            - name: DATABASE_URL
+              value: {{ include "bkyz.db.url" . | quote }}

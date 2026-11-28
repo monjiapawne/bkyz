@@ -1,0 +1,10 @@
+api:
+  image:
+    repository: bkyz-api
+    tag: dev
+
+database:
+  host: ""
+  port: 5432
+  name: bkyz
+  user: bkyz

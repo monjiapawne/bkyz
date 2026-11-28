@@ -1,14 +1,13 @@
 services:
   api:
     build:
-      context: ../api
+      context: ../../api
       dockerfile: Dockerfile
       args:
         GIT_COMMIT: ${GIT_COMMIT:-unknown}
     image: bkyz-api
     container_name: "bkyz-api"
     environment:
-      - APP_CONFIG=config.ProdConfig
       - DATABASE_URL=postgresql+psycopg://bkyz:${POSTGRES_PASSWORD:-password}@db:5432/bkyz
       - SECRET_KEY=${SECRET_KEY:?SECRET_KEY must be set}
       - LOG_LEVEL=${LOG_LEVEL:-info}
@@ -23,7 +22,7 @@ services:
         
   ui:
     build:
-      context: ../ui
+      context: ../../ui
       dockerfile: docker/Dockerfile
     image: bkyz-ui
     container_name: "bkyz-ui"
