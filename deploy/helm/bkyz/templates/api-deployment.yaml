@@ -1,15 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: bkyz
+  name: {{ .Release.Name }}-api
+  labels:
+    {{- include "bkyz.api.labels" . | nindent 4}}
 spec:
   selector:
     matchLabels:
-      app: bkyz
+      {{- include "bkyz.api.labels" . | nindent 6}}
   template:
     metadata:
       labels:
-        app: bkyz
+        {{- include "bkyz.api.labels" . | nindent 8}}
     spec:
       containers:
         - name: api
@@ -21,4 +23,5 @@ spec:
                 name: {{ .Release.Name }}-secrets
           env:
             - name: DATABASE_URL
-              value: {{ include "bkyz.db.url" . | quote }}
+              value: "postgresql+psycopg://{{ .Values.database.user }}:$(POSTGRES_PASSWORD)@{{ .Values.database.host }}/{{ .Values.database.name }}"
+

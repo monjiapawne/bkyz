@@ -26,6 +26,8 @@ services:
       dockerfile: docker/Dockerfile
     image: bkyz-ui
     container_name: "bkyz-ui"
+    environment:
+      - API_UPSTREAM=api:8000
     ports:
       - "${NGINX_PORT:-8080}:8080"
     depends_on:

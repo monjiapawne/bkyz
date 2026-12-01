@@ -2,9 +2,13 @@ api:
   image:
     repository: bkyz-api
     tag: dev
+ui:
+  image:
+    repository: bkyz-ui
+    tag: dev
 
 database:
-  host: ""
+  host: "db.test"
   port: 5432
   name: bkyz
   user: bkyz

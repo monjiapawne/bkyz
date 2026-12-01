@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-ui
+  labels:
+    {{- include "bkyz.ui.labels" . | nindent 4}}
+spec:
+  selector:
+    matchLabels:
+      {{- include "bkyz.ui.labels" . | nindent 6}}
+  template:
+    metadata: 
+      labels:
+        {{- include "bkyz.ui.labels" . | nindent 8}}
+    spec:
+      containers:
+        - name: ui
+          image: {{ .Values.ui.image.repository }}:{{ .Values.ui.image.tag }}
+          ports: [containerPort: 8080]
+          env:
+            - name: API_UPSTREAM
+              value: {{ .Release.Name }}-api:8000
