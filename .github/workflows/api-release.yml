@@ -24,8 +24,16 @@ jobs:
           push: true
           build-args: GIT_COMMIT=${{ github.sha }}
           tags: ghcr.io/${{ github.repository_owner }}/bkyz-api:${{ steps.version.outputs.version }}
-
-      # Cut a release
-      - run: gh release create "$GITHUB_REF_NAME" --title "bkyz API ${{ steps.version.outputs.version }}" --generate-notes
+  release:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: |
+          gh release create "$GITHUB_REF_NAME" \
+          --repo "$GITHUB_REPOSITORY" \
+          --title "bkyz API ${GITHUB_REF_NAME#api-v}" \
+          --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
