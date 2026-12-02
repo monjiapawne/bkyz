@@ -1,4 +1,4 @@
-name: Bkyz API
+name: API Test
 
 on:
   push:
