@@ -2,7 +2,7 @@ services:
   api:
     build:
       context: ../../api
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
       args:
         GIT_COMMIT: ${GIT_COMMIT:-unknown}
     image: bkyz-api

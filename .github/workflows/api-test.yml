@@ -44,4 +44,4 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: docker build api
+      - run: docker build -f api/docker/Dockerfile api
