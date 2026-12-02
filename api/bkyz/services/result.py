@@ -1,12 +1,23 @@
 import logging
 from dataclasses import dataclass, field
+from enum import StrEnum, auto
 from functools import wraps
 
 import requests
 
-from bkyz.data import FetchStatus
-
 logger = logging.getLogger("svc")
+
+
+class FetchStatus(StrEnum):
+    """Outcome of an external fetch."""
+
+    unreachable = auto()
+    timeout = auto()
+    not_found = auto()
+    http_error = auto()
+    invalid_format = auto()
+    unknown = auto()
+    ok = auto()
 
 
 def fetch_result(func):

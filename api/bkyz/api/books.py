@@ -103,7 +103,6 @@ def create_book(json: BookIn):
     """
     book = json.model_dump(exclude_none=True)
 
-    fetch_status = None
     isbn = Book.normalize_isbn(json.isbn)
 
     if json.lookup and isbn:
@@ -127,7 +126,6 @@ def create_book(json: BookIn):
         pages=book.get("pages"),
         publish_date=book.get("publish_date"),
         isbn=isbn if isbn else None,
-        fetch_status=fetch_status,
         added_by_id=current_user.id,
     )
 

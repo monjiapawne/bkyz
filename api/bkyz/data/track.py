@@ -130,10 +130,6 @@ class Track(SortOrderMixin, CRUDMixin, db.Model):
             raise NotFoundError("track")
         return track
 
-    @classmethod
-    def create(cls, playlist_id: int, **kwargs) -> Self:
-        return super().create(playlist_id=playlist_id, **kwargs)
-
 
 class TrackProgress(CRUDMixin, db.Model):
     """Append only log of position changes on a track."""

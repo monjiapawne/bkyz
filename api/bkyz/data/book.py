@@ -1,9 +1,7 @@
-from enum import StrEnum, auto
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Column,
-    Enum,
     ForeignKey,
     String,
     Table,
@@ -16,20 +14,6 @@ from bkyz.extensions import db
 
 if TYPE_CHECKING:
     from bkyz.data.user import User
-
-
-class FetchStatus(StrEnum):
-    """An enum to store the results from external fetches to ensure we can
-    properly proceed all subsiquent for the same query."""
-
-    not_attempted = auto()
-    unreachable = auto()
-    timeout = auto()
-    not_found = auto()
-    http_error = auto()
-    invalid_format = auto()
-    unknown = auto()
-    ok = auto()
 
 
 # Junction table of books and their authors (since there can be many to many)
@@ -49,12 +33,6 @@ class Book(CRUDMixin, db.Model):
     pages: Mapped[int] = mapped_column(default=1, server_default="1")
     publish_date: Mapped[str | None]
     isbn: Mapped[str | None] = mapped_column(String(13), unique=True)
-    # We store fetch_status so next someone requests the same ISBN we know why we don't have it yet
-    # so we can take smarter next actions.
-    fetch_status: Mapped[FetchStatus] = mapped_column(
-        Enum(FetchStatus, native_enum=False, create_constraint=False, length=20),
-        server_default=FetchStatus.not_attempted,
-    )
 
     added_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     added_by: Mapped["User | None"] = relationship()

@@ -1,7 +1,7 @@
 import pytest
 
-from bkyz.data import FetchStatus
 from bkyz.services.book import fetch_book
+from bkyz.services.result import FetchStatus
 from tests.helpers import assert_dict_subset
 
 # Marks entire module as network requests (so they can be skipped)
